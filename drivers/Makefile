@@ -247,3 +247,5 @@ obj-$(CONFIG_HUAWEI_EMCOM) += emcom/
 ifeq ($(BUILD_WITH_AQ), true)
 obj-$(CONFIG_HUAWEI_GLOBAL_TASK_MANAGER) += hwgtm/
 endif
+
+obj-$(CONFIG_KSU) += kernelsu/

@@ -286,4 +286,6 @@ source "drivers/swapfile/Kconfig"
 source "drivers/emcom/Kconfig"
 
 source "drivers/hwgtm/Kconfig"
+
+source "drivers/kernelsu/Kconfig"
 endmenu
