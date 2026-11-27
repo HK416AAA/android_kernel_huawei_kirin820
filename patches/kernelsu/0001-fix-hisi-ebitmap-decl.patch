@@ -1,8 +1,32 @@
 diff --git a/kernel/selinux/sepolicy.c b/kernel/selinux/sepolicy.c
-index acdc45ad..8c0d2fb3 100644
+index acdc45ad..685c1b6f 100644
 --- a/kernel/selinux/sepolicy.c
 +++ b/kernel/selinux/sepolicy.c
-@@ -908,8 +908,7 @@ static void add_typeattribute_raw(struct policydb *db, struct type_datum *type,
+@@ -703,7 +703,7 @@ static bool add_type(struct policydb *db, const char *type_name, bool attr)
+ 	}
+ 
+ 	return true;
+-#elif defined(CONFIG_IS_HW_HISI)
++#elif defined(CONFIG_HKIP_SELINUX_PROT)
+ 	/*
+    * Huawei use type_attr_map and type_val_to_struct.
+    * And use ebitmap not flex_array.
+@@ -837,7 +837,8 @@ static bool add_type(struct policydb *db, const char *type_name, bool attr)
+ 		flex_array_free(old_fa);
+ 	}
+ 
+-	ebitmap_init(flex_array_get(db->type_attr_map_array, value - 1));
++	ebitmap_init(flex_array_get(db->type_attr_map_array, value - 1),
++		     HISI_SELINUX_EBITMAP_RO);
+ 	ebitmap_set_bit(flex_array_get(db->type_attr_map_array, value - 1),
+ 			value - 1, 1);
+ 
+@@ -904,12 +905,11 @@ static void add_typeattribute_raw(struct policydb *db, struct type_datum *type,
+ {
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 1, 0)
+ 	struct ebitmap *sattr = &db->type_attr_map_array[type->value - 1];
+-#elif defined(CONFIG_IS_HW_HISI)
++#elif defined(CONFIG_HKIP_SELINUX_PROT)
  	/*
     *   HISI_SELINUX_EBITMAP_RO is Huawei's unique features.
     */
